@@ -96,6 +96,14 @@ h1 span { color: var(--mint); }
 .secondary { color: white; background: #042b3bb3; border-color: #d7e9ef8f; }
 .secondary:hover { background: #17475d; }
 
+.privacy-note { padding-block: 32px; background: #e8f3f0; }
+.privacy-note .wrap, .privacy-note h2 { display: flex; align-items: center; }
+.privacy-note .wrap { justify-content: center; gap: clamp(24px, 3vw, 52px); }
+.privacy-note h2 { gap: 12px; color: var(--teal); flex-shrink: 0; }
+.privacy-note svg { width: 34px; height: 34px; flex-shrink: 0; }
+.privacy-note p { font-size: 1.125rem; text-wrap: balance; }
+.privacy-note strong { display: inline-block; }
+
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -251,6 +259,10 @@ textarea { resize: vertical; min-height: 132px; line-height: 1.5; }
 }
 
 @media (max-width: 800px) {
+  .privacy-note .wrap { flex-direction: column; gap: 12px; text-align: center; }
+  .privacy-note p { font-size: 1rem; }
+  .privacy-note strong { display: block; }
+  .privacy-note svg { width: 28px; height: 28px; }
   .footer-content { flex-direction: column; align-items: start; }
   footer nav { justify-content: start; }
   .features { grid-template-columns: 1fr; padding-block: 44px; gap: 38px; }
