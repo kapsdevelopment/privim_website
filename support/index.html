@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062837">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Privim support — TV setup and contact</title>
+  <meta name="description" content="Set up the Privim screensaver, troubleshoot your connection to Immich, or contact us about support, privacy and data deletion.">
+  <link rel="canonical" href="https://privim.eu/support/">
+  <link rel="icon" href="../assets/privim.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:title" content="Privim support — TV setup and contact">
+  <meta property="og:description" content="Set up the Privim screensaver, troubleshoot your connection to Immich, or contact us about support, privacy and data deletion.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://privim.eu/support/">
+  <meta property="og:image" content="https://privim.eu/assets/fjord.jpg">
+  <meta property="og:image:alt" content="A cabin on the shore of a Norwegian fjord at sunset">
+  <script src="../assets/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="../" aria-label="Privim home"><img src="../assets/privim.svg" width="44" height="44" alt="">Privim</a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../support/" aria-current="page">Support</a>
+        <a href="../privacy/">Privacy policy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="landscape masthead">
+      <div class="wrap">
+        <h1>Privim support</h1>
+        <p>Get help with your TV or <a href="#contact">send us a message</a>.</p>
+      </div>
+    </div>
+    <div class="wrap content help">
+      <section aria-labelledby="questions">
+        <h2 id="questions">Common questions</h2>
+        <p id="testing">Privim is in development for Android TV and Google TV. There’s no public download yet. The current test build requires Android TV 7.0 or later.</p>
+        <div class="questions">
+          <details>
+            <summary>How do I start the screensaver?</summary>
+            <p>Open Privim and choose <strong>Start screensaver</strong>. You can try the two built-in landscapes without signing in. Press <strong>Back</strong> to stop.</p>
+            <p>For automatic playback, open <strong>Screensaver</strong> in Privim and select <strong>Privim</strong> in your TV settings. Return to the home screen and leave the remote alone. Your TV controls when playback starts. Some models only support manual playback.</p>
+          </details>
+          <details>
+            <summary>Why can’t my TV connect to Immich?</summary>
+            <p>Check that your TV can reach your Immich server on your home network. Open <strong>Immich</strong> in Privim, enter the full HTTPS address including any port, and choose <strong>Check connection</strong>. Leave out paths such as <code>/api</code>. The TV must trust the certificate. Redirects and plain HTTP won’t work.</p>
+            <p>This build requires Immich 4 with password sign-in enabled. Use a temporary, non-admin account with test cards only. The session on the TV has the full permissions of that account.</p>
+          </details>
+          <details>
+            <summary>Why don’t I see my own photos?</summary>
+            <p>The test build only shows JPEG test cards named <code>Privim-M0-A.jpg</code> through <code>Privim-M0-I.jpg</code> from Immich. Keep personal photos out of the test account.</p>
+            <p>After signing in, select and approve the test cards. If the screen goes blank, check the connection, the selected album, the filters and whether Guest Mode is on. Privim keeps your selection in place when nothing matches.</p>
+          </details>
+          <details>
+            <summary>What changes in Guest Mode?</summary>
+            <p>Choose <strong>Guest Mode</strong>, select an album you’ve reviewed, then choose <strong>Save and start</strong>. Only that album plays until you choose <strong>Exit Guest Mode</strong>. Pressing <strong>Back</strong> leaves Guest Mode on.</p>
+            <p>Your usual date, people and partner filters don’t apply to the guest album. New additions can appear automatically. Photos hidden on this TV stay hidden.</p>
+          </details>
+          <details>
+            <summary>How do I remove my data from the TV?</summary>
+            <p>Exit Guest Mode if it’s on. In Privim, open <strong>Immich</strong> and choose <strong>Sign out of Immich</strong>. Check <strong>Account Settings</strong> in Immich and revoke the TV session under <strong>Authorized devices</strong> if it’s still there.</p>
+            <p>If you’ve forgotten the Guest Mode PIN, revoke the session in Immich and clear Privim’s app storage in your TV settings. This resets all local settings. Your original photos stay in Immich.</p>
+            <p>For help deleting a support message, use the <a href="?topic=privacy#contact">privacy request form</a>.</p>
+          </details>
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact us</h2>
+        <p>For TV issues, include your TV model and what you saw on screen.</p>
+        <form action="https://formcarry.com/s/arQi40sZeJz" method="post" accept-charset="UTF-8">
+          <input type="hidden" name="product" value="Privim">
+          <input type="hidden" name="source" value="Privim_Web">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+          <div class="fields">
+            <label>Name <span>(optional)</span>
+              <input type="text" name="name" autocomplete="name" maxlength="100">
+            </label>
+            <label>Email address
+              <input type="email" name="email" autocomplete="email" maxlength="254" required>
+            </label>
+          </div>
+          <label>Topic
+            <select name="subject">
+              <option>General question</option>
+              <option>TV setup and playback</option>
+              <option>Immich connection</option>
+              <option>Bug report</option>
+              <option>Privacy or data deletion</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" maxlength="4000" aria-describedby="safety" required></textarea>
+          </label>
+          <p class="hint" id="safety">Leave out photos, passwords, PINs, server addresses and access tokens. We use Formcarry to receive your message. <a href="../privacy/#contact-data">How we handle your data</a></p>
+          <button class="button send" type="submit">Send message</button>
+          <p role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-content">
+      <div>
+        <a class="brand" href="../"><img src="../assets/privim.svg" width="44" height="44" alt="">Privim</a>
+        <p>© 2026 Kapsdevelopment AS · Norway</p>
+      </div>
+      <div>
+        <nav aria-label="Footer">
+          <a href="../support/" aria-current="page">Support</a>
+          <a href="../privacy/">Privacy policy</a>
+          <a href="../support/#contact">Contact us</a>
+        </nav>
+        <p>Privim is an independent project and is not affiliated with Immich.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

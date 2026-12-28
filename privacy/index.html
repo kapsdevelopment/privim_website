@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062837">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Privim privacy policy</title>
+  <meta name="description" content="What Privim for Android TV and Google TV accesses on your Immich server, what stays on your TV, how to remove it and how to contact us about privacy.">
+  <link rel="canonical" href="https://privim.eu/privacy/">
+  <link rel="icon" href="../assets/privim.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:title" content="Privim privacy policy">
+  <meta property="og:description" content="What Privim for Android TV and Google TV accesses on your Immich server, what stays on your TV, how to remove it and how to contact us about privacy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://privim.eu/privacy/">
+  <meta property="og:image" content="https://privim.eu/assets/fjord.jpg">
+  <meta property="og:image:alt" content="A cabin on the shore of a Norwegian fjord at sunset">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="brand" href="../" aria-label="Privim home"><img src="../assets/privim.svg" width="44" height="44" alt="">Privim</a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../support/">Support</a>
+        <a href="../privacy/" aria-current="page">Privacy policy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="landscape masthead">
+      <div class="wrap">
+        <h1>Privacy policy</h1>
+        <p>Privim · Updated <time datetime="2026-12-28">28 December 2026</time></p>
+      </div>
+    </div>
+    <div class="wrap content policy">
+      <aside>
+        <nav aria-label="On this page">
+          <a href="#overview">About Privim</a>
+          <a href="#immich">Connecting to Immich</a>
+          <a href="#storage">On your TV</a>
+          <a href="#deletion">Removing your data</a>
+          <a href="#contact-data">Website and support</a>
+          <a href="#rights">Your rights</a>
+        </nav>
+        <a class="contact-link" href="../support/?topic=privacy#contact">Contact us about privacy</a>
+      </aside>
+      <article>
+        <section id="overview">
+          <h2>About Privim</h2>
+          <p>We’re Kapsdevelopment AS, a Norwegian company (organisation number 937 284 624). We develop Privim and are responsible for the personal data we handle through this website and our support service.</p>
+          <p>This policy covers privim.eu and our current Privim test build for Android TV and Google TV. The app displays built-in landscapes or test images from your own Immich photo server. <strong>Your TV connects directly to your server. We don’t receive your photos, Immich credentials or viewing history.</strong></p>
+          <p>We don’t sell personal data. The app has no advertising, analytics or third-party crash reporting. Android, Google Play and your Immich server operator handle their own service data under their respective policies.</p>
+        </section>
+        <section id="immich">
+          <h2>Connecting to Immich</h2>
+          <p>You can view the built-in landscapes without an account. If you connect, Privim checks your server’s version and sign-in options. It sends your email and password to the server you enter over HTTPS. It rejects redirects and invalid certificates. Your server can see the TV’s network address and may log requests.</p>
+          <p>Immich returns an account ID and a session token that lets the TV act with your account’s permissions. The slideshow filters only control what Privim displays. Use a temporary, non-admin account with harmless test cards on a trusted TV and home network.</p>
+          <p>To build your slideshow, Privim reads photo IDs, filenames, capture dates, album membership, partner libraries and, when needed, names and identifiers of people recognised by Immich. It downloads image previews, which may contain metadata. Immich handles face recognition. Privim uses the matches to skip photos you’ve excluded.</p>
+        </section>
+        <section id="storage">
+          <h2>On your TV</h2>
+          <p>Privim discards the password after sign-in. It holds images in memory while you preview or play them and doesn’t save photo files to disk.</p>
+          <p>We use a key protected by Android Keystore to encrypt the session token, server address, account ID, filters, hidden photo IDs, guest album details and playback progress. Privim also saves encrypted fingerprints of approved previews to detect changes and a verifier for your optional Guest Mode PIN. It doesn’t keep the PIN itself.</p>
+          <p>Anyone in the room can see the screen. Anyone with the remote may be able to browse previews or change settings. Face matches and dates can be wrong. Guest Mode uses a separate album and skips your usual date, people and partner filters. New additions can appear automatically. The PIN restricts access to settings and exiting Guest Mode while it’s active.</p>
+        </section>
+        <section id="deletion">
+          <h2>Removing your data</h2>
+          <p>To remove your session, exit Guest Mode if it’s on. Choose <strong>Immich</strong>, then <strong>Sign out of Immich</strong> in Privim. This removes the local session, selections, hidden list, Guest Mode settings and progress. The time per photo is stored separately and survives sign-out.</p>
+          <p>If Privim detects a revoked session, it drops the credentials and family selection. In Guest Mode, the screen stays blank and the TV keeps the server address and guest settings until you exit Guest Mode.</p>
+          <p>Clear Privim’s app storage in Android settings or uninstall the app to remove all local settings. If you no longer have the TV or sign-out couldn’t reach the server, revoke its session in Immich under <strong>Account Settings</strong> and <strong>Authorized devices</strong>.</p>
+          <p>Privim doesn’t create a separate account. Hiding a photo or removing Privim leaves your Immich originals intact. Manage your photos and account in Immich or contact your server operator about deleting them or their logs.</p>
+        </section>
+        <section id="contact-data">
+          <h2>Website and support</h2>
+          <p>GitHub Pages hosts this site and logs visitors’ IP addresses for security. We don’t set tracking cookies or use analytics on this website. GitHub describes retention and international transfers, including the EU–US Data Privacy Framework, in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
+          <p>If you use our <a href="../support/#contact">contact form</a>, Formcarry receives your email, optional name, topic and message over HTTPS. It also processes technical details such as your IP address and browser information to filter spam. We label messages with the product and website they came from. Our team uses Formcarry and our email provider to read and answer requests.</p>
+          <p>Formcarry stores submissions in Germany. Some processing, including spam checks and email delivery, takes place in the United States. Its <a href="https://formcarry.com/legal/data-processing-agreement">data processing agreement</a> describes the providers and safeguards, including the European Commission’s standard contractual clauses.</p>
+          <p>We rely on our legitimate interests in running a secure website, preventing abuse and answering support questions. We process privacy requests to meet our legal obligations. We keep messages in Formcarry and our mailbox only as long as we need to resolve the request and follow up, or as long as the law requires. Please leave private photos and sign-in details out of messages.</p>
+        </section>
+        <section id="rights">
+          <h2>Your rights</h2>
+          <p>Depending on which laws apply, you can ask to access, correct, erase, restrict or receive a portable copy of the personal data we hold. You can object to processing based on our legitimate interests. We may need to verify your identity first.</p>
+          <p>For privacy questions or deletion requests, use our <a href="../support/?topic=privacy#contact">privacy contact form</a>. To locate an earlier message, include the address you used and roughly when you sent it. You can also complain to <a href="https://www.datatilsynet.no/en/">Datatilsynet</a>, the Norwegian Data Protection Authority, or your local data protection authority.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-content">
+      <div>
+        <a class="brand" href="../"><img src="../assets/privim.svg" width="44" height="44" alt="">Privim</a>
+        <p>© 2026 Kapsdevelopment AS · Norway</p>
+      </div>
+      <div>
+        <nav aria-label="Footer">
+          <a href="../support/">Support</a>
+          <a href="../privacy/" aria-current="page">Privacy policy</a>
+          <a href="../support/#contact">Contact us</a>
+        </nav>
+        <p>Privim is an independent project and is not affiliated with Immich.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
