@@ -10,7 +10,8 @@ The form sends real messages to our shared Formcarry inbox even during local pre
 
 ## Before a release
 
-- Check the text against the TV build. The current copy describes a test build limited to sample images and test cards. Update the availability notice, supported versions and privacy policy when we change these limits or the data we use.
+- Check the home page and support page against the TV build. Keep both availability notices until you can install Privim from the public listing. Then replace them with the verified store link.
+- Follow the setup instructions on a TV. Check the screensaver picker, photo approval, Guest Mode, Status and sign-out. Update the tested models and versions when we verify them on hardware. Confirm that the privacy policy describes the keys the app creates and how you can revoke them.
 - Check that our support workflow, including deletion from Formcarry and our mailbox, matches the privacy policy. Review the policy date when handling changes.
 - In GitHub Pages, use **Deploy from a branch**, `main` and `/(root)`. Verify the domain and confirm `privim.eu` under **Custom domain** before routing DNS to Pages. Enable **Enforce HTTPS** when the certificate is ready.
 - Check both store URLs over HTTPS while signed out. Make the privacy policy available in the TV app as well as in Play Console.

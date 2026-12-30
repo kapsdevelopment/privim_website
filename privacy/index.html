@@ -33,7 +33,7 @@
     <div class="landscape masthead">
       <div class="wrap">
         <h1>Privacy policy</h1>
-        <p>Privim · Updated <time datetime="2026-12-28">28 December 2026</time></p>
+        <p>Privim · Updated <time datetime="2026-12-30">30 December 2026</time></p>
       </div>
     </div>
     <div class="wrap content policy">
@@ -41,6 +41,7 @@
         <nav aria-label="On this page">
           <a href="#overview">About Privim</a>
           <a href="#immich">Connecting to Immich</a>
+          <a href="#activity">Account activity</a>
           <a href="#storage">On your TV</a>
           <a href="#deletion">Removing your data</a>
           <a href="#contact-data">Website and support</a>
@@ -52,26 +53,37 @@
         <section id="overview">
           <h2>About Privim</h2>
           <p>We’re Kapsdevelopment AS, a Norwegian company (organisation number 937 284 624). We develop Privim and are responsible for the personal data we handle through this website and our support service.</p>
-          <p>This policy covers privim.eu and our current Privim test build for Android TV and Google TV. The app displays built-in landscapes or test images from your own Immich photo server. <strong>Your TV connects directly to your server. We don’t receive your photos, Immich credentials or viewing history.</strong></p>
+          <p>This policy covers the Privim app for Android TV and Google TV, privim.eu and our support service. <strong>The TV app connects directly to the Immich server you choose. It sends us no photos, metadata, sign-in details or account activity.</strong></p>
           <p>We don’t sell personal data. The app has no advertising, analytics or third-party crash reporting. Android, Google Play and your Immich server operator handle their own service data under their respective policies.</p>
         </section>
         <section id="immich">
           <h2>Connecting to Immich</h2>
           <p>You can view the built-in landscapes without an account. If you connect, Privim checks your server’s version and sign-in options. It sends your email and password to the server you enter over HTTPS. It rejects redirects and invalid certificates. Your server can see the TV’s network address and may log requests.</p>
-          <p>Immich returns an account ID and a session token that lets the TV act with your account’s permissions. The slideshow filters only control what Privim displays. Use a temporary, non-admin account with harmless test cards on a trusted TV and home network.</p>
-          <p>To build your slideshow, Privim reads photo IDs, filenames, capture dates, album membership, partner libraries and, when needed, names and identifiers of people recognised by Immich. It downloads image previews, which may contain metadata. Immich handles face recognition. Privim uses the matches to skip photos you’ve excluded.</p>
+          <p>When you sign in, Privim uses a temporary session to create restricted read keys in Immich, then closes the session. These keys let the TV request information without saving your password. Older connections may still use a session with your account’s full permissions until you sign out and reconnect.</p>
+          <p>The <strong>Frame</strong> key lets Privim read photo details and previews, albums, partner libraries, people identified by Immich, your account details and server information. Privim applies your selection on the TV. <strong>The key can read details and previews of photos outside your selection.</strong> Use a TV you trust and an account with access only to the libraries you’re comfortable sharing with that TV.</p>
+          <p>Privim sends search criteria and photo requests to your server. It uses photo identifiers, filenames, capture dates, album membership and, when needed, names and identifiers of people recognised by Immich. Immich handles face recognition. Dates and face matches can be wrong. Preview images may contain embedded metadata.</p>
+        </section>
+        <section id="activity">
+          <h2>Account activity</h2>
+          <p>When you open <strong>Status</strong>, Privim checks account names, daily upload counts and storage use. It also checks server availability, versions and storage space. The dashboard refreshes while it’s open. Activity can come from any device and can’t confirm that a phone has finished backing up.</p>
+          <p>With a regular account, another person can sign in to the same server and choose <strong>Allow on this TV</strong>. Privim creates a separate Status key for that person’s account details and activity. Adding an account to Status leaves your photo selection unchanged.</p>
+          <p>Signing in as an administrator under <strong>Settings → Immich</strong> creates an additional <strong>Status</strong> key that can read profiles and activity for all users on that server. Privim fetches the list when you open the account picker. It requests activity for your account and those you select. Removing a name from the dashboard leaves the administrator key’s permissions unchanged.</p>
+          <p>Outside Guest Mode, anyone with the remote can open Status and see the selected accounts. Sharing an album or timeline alone gives no access to activity.</p>
         </section>
         <section id="storage">
           <h2>On your TV</h2>
-          <p>Privim discards the password after sign-in. It holds images in memory while you preview or play them and doesn’t save photo files to disk.</p>
-          <p>We use a key protected by Android Keystore to encrypt the session token, server address, account ID, filters, hidden photo IDs, guest album details and playback progress. Privim also saves encrypted fingerprints of approved previews to detect changes and a verifier for your optional Guest Mode PIN. It doesn’t keep the PIN itself.</p>
-          <p>Anyone in the room can see the screen. Anyone with the remote may be able to browse previews or change settings. Face matches and dates can be wrong. Guest Mode uses a separate album and skips your usual date, people and partner filters. New additions can appear automatically. The PIN restricts access to settings and exiting Guest Mode while it’s active.</p>
+          <p>Privim holds photo previews in memory while you browse or play them. It doesn’t save photo files to disk.</p>
+          <p>We use Android Keystore to protect the key that encrypts your server address, Immich keys or older session tokens, account identifiers, Status selections and the names of people who signed in separately to share activity.</p>
+          <p>Privim also encrypts your selection rules, hidden photo identifiers and filenames, guest album details and viewing history. It can keep a digital fingerprint of a preview to detect changes to a crop. If you set a Guest Mode PIN, Privim stores an encrypted value that lets it check the PIN without saving the digits.</p>
+          <p>Anyone in the room can see the screen. Approving a selection allows all matching photos to appear, including future matches. Guest Mode hides Status and uses a separate album without your usual date, people or partner filters. New additions can appear automatically.</p>
+          <p>While Guest Mode is on, the optional PIN protects access to Immich settings and the option to leave Guest Mode. Without a PIN, anyone with the remote can do both. The PIN leaves the Immich keys’ permissions unchanged.</p>
         </section>
         <section id="deletion">
           <h2>Removing your data</h2>
-          <p>To remove your session, exit Guest Mode if it’s on. Choose <strong>Immich</strong>, then <strong>Sign out of Immich</strong> in Privim. This removes the local session, selections, hidden list, Guest Mode settings and progress. The time per photo is stored separately and survives sign-out.</p>
-          <p>If Privim detects a revoked session, it drops the credentials and family selection. In Guest Mode, the screen stays blank and the TV keeps the server address and guest settings until you exit Guest Mode.</p>
-          <p>Clear Privim’s app storage in Android settings or uninstall the app to remove all local settings. If you no longer have the TV or sign-out couldn’t reach the server, revoke its session in Immich under <strong>Account Settings</strong> and <strong>Authorized devices</strong>.</p>
+          <p><strong>On the TV</strong>, exit Guest Mode and choose <strong>Settings → Immich → Sign out of Immich</strong>. Confirm to remove the saved access for all accounts, photo selection, hidden list, Guest Mode settings and viewing history. The time per photo survives sign-out. To remove all local settings, clear Privim’s app storage in Android settings or uninstall the app.</p>
+          <p><strong>In Immich</strong>, the API keys remain active after you sign out on the TV. To revoke access, open <strong>Account Settings → API Keys</strong> in each account that signed in and remove this TV’s Privim keys. Look for <strong>Privim · Android TV · Frame</strong> or <strong>Privim · Android TV · Status</strong> followed by an identifier. You can do this even if you no longer have the TV.</p>
+          <p>After an interrupted setup or an older sign-in, also check <strong>Account Settings → Authorized devices</strong> and remove any remaining session for this TV.</p>
+          <p>If Privim detects that its main key or session has been revoked, it clears the credentials and family selection. In Guest Mode, the screen stays blank and the TV keeps the server address and guest settings until you exit Guest Mode.</p>
           <p>Privim doesn’t create a separate account. Hiding a photo or removing Privim leaves your Immich originals intact. Manage your photos and account in Immich or contact your server operator about deleting them or their logs.</p>
         </section>
         <section id="contact-data">

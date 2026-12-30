@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#062837">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privim support — TV setup and contact</title>
-  <meta name="description" content="Set up the Privim screensaver, troubleshoot your connection to Immich, or contact us about support, privacy and data deletion.">
+  <meta name="description" content="Connect Privim to Immich, choose photos for your TV, set up Guest Mode and read upload activity. Get help with sign-in, privacy and removing access.">
   <link rel="canonical" href="https://privim.eu/support/">
   <link rel="icon" href="../assets/privim.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
   <meta property="og:title" content="Privim support — TV setup and contact">
-  <meta property="og:description" content="Set up the Privim screensaver, troubleshoot your connection to Immich, or contact us about support, privacy and data deletion.">
+  <meta property="og:description" content="Connect Privim to Immich, choose photos for your TV, set up Guest Mode and read upload activity. Get help with sign-in, privacy and removing access.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://privim.eu/support/">
   <meta property="og:image" content="https://privim.eu/assets/fjord.jpg">
@@ -34,45 +34,76 @@
     <div class="landscape masthead">
       <div class="wrap">
         <h1>Privim support</h1>
-        <p>Get help with your TV or <a href="#contact">send us a message</a>.</p>
+        <p>Set up your TV or <a href="#contact">send us a message</a>.</p>
       </div>
     </div>
     <div class="wrap content help">
       <section aria-labelledby="questions">
-        <h2 id="questions">Common questions</h2>
-        <p id="testing">Privim is in development for Android TV and Google TV. There’s no public download yet. The current test build requires Android TV 7.0 or later.</p>
+        <h2 id="questions">What you’ll need</h2>
+        <p id="testing">Privim requires Android TV 7.0 or later. For automatic playback, your Android TV or Google TV must let you select Privim as its screensaver. We’ve verified automatic playback on a Sony KD-65X75WL running Android TV 12.</p>
+        <p>To show your own photos, you’ll need an Immich 4 server on your home network, a secure HTTPS address your TV trusts and an account with password sign-in enabled.</p>
+        <p>Privim isn’t available to download yet.</p>
         <div class="questions">
           <details>
+            <summary>How do I choose my photos?</summary>
+            <p>On a TV you trust, open <strong>Settings → Immich</strong> in Privim. Enter your server address, choose <strong>Check connection</strong> and sign in. We recommend a regular account for a shared TV. <a href="../privacy/#immich">See what access each account gives the TV</a>.</p>
+            <p>Open <strong>Choose photos</strong>. The start date defaults to today. Pick an earlier date to include older photos. You can use your timeline, limit it to albums or exclude specific periods and people.</p>
+            <p>Choose <strong>Preview selection</strong> and check the results. <strong>Approve selection</strong> lets everyone in the room see all matching photos, including any you skipped in the preview and new matches added later.</p>
+          </details>
+          <details>
             <summary>How do I start the screensaver?</summary>
-            <p>Open Privim and choose <strong>Start screensaver</strong>. You can try the two built-in landscapes without signing in. Press <strong>Back</strong> to stop.</p>
-            <p>For automatic playback, open <strong>Screensaver</strong> in Privim and select <strong>Privim</strong> in your TV settings. Return to the home screen and leave the remote alone. Your TV controls when playback starts. Some models only support manual playback.</p>
+            <p>Choose <strong>Start screensaver</strong> to start now. You can try two built-in landscapes without signing in. Press <strong>Back</strong> to stop. Change the time per photo under <strong>Settings → Timing</strong>.</p>
+            <p>For automatic playback, open <strong>Settings → Screensaver</strong> in Privim. Select <strong>Privim</strong> in the TV’s own settings, return to the home screen and let the TV sit idle. Your TV decides when to start the screensaver and when to sleep.</p>
+            <p>If your TV doesn’t offer a screensaver picker or doesn’t list Privim, you can still start the slideshow with the remote.</p>
           </details>
           <details>
             <summary>Why can’t my TV connect to Immich?</summary>
-            <p>Check that your TV can reach your Immich server on your home network. Open <strong>Immich</strong> in Privim, enter the full HTTPS address including any port, and choose <strong>Check connection</strong>. Leave out paths such as <code>/api</code>. The TV must trust the certificate. Redirects and plain HTTP won’t work.</p>
-            <p>This build requires Immich 4 with password sign-in enabled. Use a temporary, non-admin account with test cards only. The session on the TV has the full permissions of that account.</p>
+            <p>Check that the TV can reach your server on the home network. Enter the final HTTPS address including any port. Leave out paths such as <code>/api</code>. Privim rejects redirects, plain HTTP and certificates the TV can’t verify. Check the TV’s date and time if you see a certificate warning.</p>
+            <p>If the connection works but sign-in fails, check that your server allows password sign-in. If setup was interrupted, check <strong>Account Settings</strong> in Immich for unused Privim keys and temporary TV sessions before retrying.</p>
           </details>
           <details>
             <summary>Why don’t I see my own photos?</summary>
-            <p>The test build only shows JPEG test cards named <code>Privim-M0-A.jpg</code> through <code>Privim-M0-I.jpg</code> from Immich. Keep personal photos out of the test account.</p>
-            <p>After signing in, select and approve the test cards. If the screen goes blank, check the connection, the selected album, the filters and whether Guest Mode is on. Privim keeps your selection in place when nothing matches.</p>
+            <p>Open <strong>Settings → Immich</strong>, then <strong>Choose photos</strong> or <strong>Change selection</strong>. Set <strong>Photo source</strong> to <strong>Immich photos</strong>. Privim uses the date the photo was taken. A photo from 2015 that you upload today still needs a date range that includes 2015.</p>
+            <p>Check the album, exclusions and connection, then preview and approve your selection. If no photos match, the screen stays blank. Privim keeps your filters in place. If Guest Mode is on, exit it to return to your usual selection.</p>
+          </details>
+          <details>
+            <summary>How do I hide one photo on this TV?</summary>
+            <p>Start a slideshow with the remote. Press <strong>OK</strong> to pause, then <strong>Down</strong> and <strong>OK</strong> to hide the photo. The original stays in Immich. To bring it back, open <strong>Settings → Immich → Hidden photos</strong> and choose <strong>Allow again</strong>.</p>
           </details>
           <details>
             <summary>What changes in Guest Mode?</summary>
-            <p>Choose <strong>Guest Mode</strong>, select an album you’ve reviewed, then choose <strong>Save and start</strong>. Only that album plays until you choose <strong>Exit Guest Mode</strong>. Pressing <strong>Back</strong> leaves Guest Mode on.</p>
-            <p>Your usual date, people and partner filters don’t apply to the guest album. New additions can appear automatically. Photos hidden on this TV stay hidden.</p>
+            <p>Choose <strong>Guest Mode</strong>, select an album you’ve reviewed and choose <strong>Save and start</strong>. Both playback modes use this album. Pressing <strong>Back</strong> leaves Guest Mode on and Status hidden. Choose <strong>Exit Guest Mode</strong> to return to your usual selection.</p>
+            <p>Your usual date, people and partner filters don’t apply. Photos hidden on this TV stay hidden. Check who can add photos to the album because new additions can appear automatically.</p>
+            <p>If the album is empty or the connection drops, you may see the built-in landscapes. If access is revoked or the album is deleted, the screen stays blank. Privim never switches to your family selection to fill a gap.</p>
+            <p>Under <strong>Settings → Immich → Guest Mode settings</strong>, you can set a four-digit PIN. While Guest Mode is on, Privim asks for it when you open Immich settings or exit Guest Mode.</p>
+          </details>
+          <details>
+            <summary>Can Status tell me if my phone is backed up?</summary>
+            <p>No. <strong>Status</strong> shows new files on an Immich account over 7 or 30 days. An import from a computer counts even if your phone has uploads waiting. Check the upload queue in Immich on your phone to see what’s left.</p>
+            <p><strong>Worth checking</strong> means at least three full days have passed without new files. A quiet week can also mean you haven’t taken any photos. Immich groups uploads by day in UTC. The dashboard refreshes once a minute while it’s open.</p>
+          </details>
+          <details>
+            <summary>Who can see account activity?</summary>
+            <p>Outside Guest Mode, anyone with the remote can open <strong>Status</strong> and see names, activity and storage. Choose <strong>Show only my account</strong> to start with your own readings.</p>
+            <p>With a regular account, choose <strong>Add account</strong> and let the other person sign in and select <strong>Allow on this TV</strong>. With an administrator account, you can select accounts from the same server. Adding someone to Status leaves the slideshow unchanged.</p>
+            <p>To remove an extra account, select its name in the individual view and confirm <strong>Remove</strong>. <a href="../privacy/#deletion">Learn how to revoke access in Immich</a>.</p>
+          </details>
+          <details>
+            <summary>Which languages does Privim support?</summary>
+            <p>Privim follows your TV’s language settings. The menus are available in English and Norwegian Bokmål. If there’s no match, Privim uses English.</p>
           </details>
           <details>
             <summary>How do I remove my data from the TV?</summary>
-            <p>Exit Guest Mode if it’s on. In Privim, open <strong>Immich</strong> and choose <strong>Sign out of Immich</strong>. Check <strong>Account Settings</strong> in Immich and revoke the TV session under <strong>Authorized devices</strong> if it’s still there.</p>
-            <p>If you’ve forgotten the Guest Mode PIN, revoke the session in Immich and clear Privim’s app storage in your TV settings. This resets all local settings. Your original photos stay in Immich.</p>
+            <p>Exit Guest Mode, then open <strong>Settings → Immich → Sign out of Immich</strong> and confirm. This disconnects all accounts on this TV. Your photos stay in Immich.</p>
+            <p>To revoke access on the server, remove this TV’s Privim keys under <strong>Account Settings → API Keys</strong> in each account that signed in. For older connections, check <strong>Authorized devices</strong> for a remaining TV session.</p>
+            <p>If you’ve forgotten the Guest Mode PIN, revoke access in Immich and clear Privim’s app storage in your TV settings. This resets all local settings.</p>
             <p>For help deleting a support message, use the <a href="?topic=privacy#contact">privacy request form</a>.</p>
           </details>
         </div>
       </section>
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact us</h2>
-        <p>For TV issues, include your TV model and what you saw on screen.</p>
+        <p>Tell us what you tried and what happened. For TV issues, include the model and, if you know them, the Android TV, Privim and Immich versions.</p>
         <form action="https://formcarry.com/s/arQi40sZeJz" method="post" accept-charset="UTF-8">
           <input type="hidden" name="product" value="Privim">
           <input type="hidden" name="source" value="Privim_Web">
@@ -97,7 +128,7 @@
           <label>Message
             <textarea name="message" rows="5" maxlength="4000" aria-describedby="safety" required></textarea>
           </label>
-          <p class="hint" id="safety">Leave out photos, passwords, PINs, server addresses and access tokens. We use Formcarry to receive your message. <a href="../privacy/#contact-data">How we handle your data</a></p>
+          <p class="hint" id="safety">Leave out photos, passwords, PINs, server addresses, API keys, access tokens and logs. We use Formcarry to receive your message. <a href="../privacy/#contact-data">How we handle your data</a></p>
           <button class="button send" type="submit">Send message</button>
           <p role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
